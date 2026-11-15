@@ -1,0 +1,14 @@
+FCIT Student Hub – Shared Authentication (Instructor-Provided)
+
+The course project uses one shared Login/Logout, password-change, and role-based permission system. This core is provided by your instructor; you are NOT required to implement authentication, registration, password hashing, or account administration.
+
+Each team must:
+1. Use its assigned module folder in the same shared repository.
+2. Use instructor-provided demo accounts only (do not use real university credentials).
+3. Review docs/students/USING_SHARED_AUTH.md and docs/students/PERMISSIONS_MATRIX.md.
+4. Protect management pages and POST API endpoints using the shared PHP helpers.
+5. Implement the actual JavaScript, PHP, MariaDB, validation, CRUD and integration required for its assigned module.
+
+Your instructor will provide a test login and temporary password privately. You must change that password at first sign-in.
+
+IMPORTANT: GitHub Pages can preview static HTML/CSS only; PHP and MariaDB must be run locally on a PHP-enabled server such as XAMPP/Apache.

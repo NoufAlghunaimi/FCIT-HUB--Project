@@ -1,0 +1,24 @@
+CPIT405 Semester Project — FCIT Student Hub
+
+Both course sections will collaborate to build ONE FCIT Student Hub platform. Your team is assigned a different module and must build that module's HTML/CSS/JS interactions, PHP backend, MariaDB CRUD, testing and integration.
+
+The instructor already provides:
+• Shared HTML/CSS design and 10 module page placeholders.
+• Demo account creation, Login, Logout and first-login password change.
+• PHP Session, role-based permission checks, CSRF support, shared database connection and users/roles tables.
+
+Students do NOT build their own login, password management, user-role tables, or account registration. Every team must use the shared core correctly and build its own module logic.
+
+Read these files before starting:
+1. docs/PROJECT_SPECIFICATION.md
+2. Your individual docs/Team_Briefs/Team_*.md
+3. docs/students/USING_SHARED_AUTH.md
+4. docs/students/PERMISSIONS_MATRIX.md
+
+Your instructor will provide a fake test account and random temporary password privately. Change it after first login. Do not use or publish real university passwords/student records.
+
+Submission: GitHub team branch / Pull Request, working module source code, team-owned SQL schema and seed data, README and test cases, final integrated demonstration.
+
+GitHub Pages previews static HTML/CSS only. The full application (PHP + MariaDB) must run locally on an appropriate server (XAMPP/Apache or university-approved PHP hosting).
+
+Due dates and grades will be announced on Blackboard.

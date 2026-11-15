@@ -1,0 +1,17 @@
+# Instructor/host environment (NEVER COMMIT)
+/config/app.local.php
+.env
+.env.*
+!/.env.example
+
+# IDE, OS, dependencies, logs and runtime
+.vscode/
+.idea/
+vendor/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+storage/
+*.sql.gz
+*.bak
