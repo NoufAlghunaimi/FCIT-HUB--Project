@@ -21,7 +21,7 @@
 
 - **Module endpoint:** `/api/achievements.php`.
 - **Database tables:** `achievements(id, student_id, title, achievement_type, description, result_label, evidence_url, status, created_at, reviewed_by)`.
-- **Integration:** Common demo users.id. Store evidence URLs only; file upload is out of scope.
+- **Integration:** `achievements.student_id` references the common demo `users.id` (it is not a new students table). Store evidence URLs only; file upload is out of scope.
 - Implement a responsive UI, client-side validation, PHP+MariaDB CRUD, at least one `fetch()`/JSON interaction, and meaningful search/filter.
 - Validate on the server, use PDO prepared statements, and check roles for management actions.
 - Document seed data and five test cases.

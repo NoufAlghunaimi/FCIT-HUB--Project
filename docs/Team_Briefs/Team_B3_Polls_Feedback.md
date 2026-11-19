@@ -13,7 +13,7 @@
 1. Display a poll and its choices from the database.
 2. Let a demo student vote; save and refresh the results using AJAX.
 3. Prevent voting more than once per account per poll on the server.
-4. Create/edit/close a poll using a simple organizer form.
+4. Create/edit/close a poll using a simple Admin form, protected by the existing `moderation.review` permission. Do not invent a new `polls.manage` permission.
 5. Submit feedback for a seeded event using a 1–5 rating and optional text.
 6. Show the results as counts/percentages and a feedback list or summary.
 
@@ -28,7 +28,7 @@
 
 ## Acceptance demonstration
 
-A student votes in a poll. The results change and remain after refresh. A second vote is rejected. An organizer closes the poll and new votes are blocked.
+A student votes in a poll. The results change and remain after refresh. A second vote is rejected. A demo Admin closes the poll and new votes are blocked.
 
 ## Optional only after core functionality
 

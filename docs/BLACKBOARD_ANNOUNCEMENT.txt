@@ -1,24 +1,37 @@
-CPIT405 Semester Project — FCIT Student Hub
+CPIT405 Semester Project — FCIT Student Hub | Getting Started & Group Selection
 
-Both course sections will collaborate to build ONE FCIT Student Hub platform. Your team is assigned a different module and must build that module's HTML/CSS/JS interactions, PHP backend, MariaDB CRUD, testing and integration.
+Dear Students,
 
-The instructor already provides:
-• Shared HTML/CSS design and 10 module page placeholders.
-• Demo account creation, Login, Logout and first-login password change.
-• PHP Session, role-based permission checks, CSRF support, shared database connection and users/roles tables.
+We are starting our CPIT405 final project: FCIT Student Hub. Both sections will work on ONE shared website, with each group responsible for a different module. You will use the provided GitHub starter, shared design, and instructor-provided Authentication system. You are NOT required to develop the login system or account-management functions.
 
-Students do NOT build their own login, password management, user-role tables, or account registration. Every team must use the shared core correctly and build its own module logic.
+STEP 1 — SELECT YOUR GROUP (REQUIRED)
+Open the shared Group Selection Excel link below and choose ONE available group in your own section:
+• Section 1: Groups A1–A5
+• Section 2: Groups B1–B5
+Enter your FULL NAME in ONE empty yellow cell under your chosen group. Do not edit or remove anyone else's name, and do not register in more than one group. Each group accepts four students, except A5 and B5, which accept three. Check the "Seats left" value before entering your name.
 
-Read these files before starting:
-1. docs/PROJECT_SPECIFICATION.md
-2. Your individual docs/Team_Briefs/Team_*.md
-3. docs/students/USING_SHARED_AUTH.md
-4. docs/students/PERMISSIONS_MATRIX.md
+Shared Group Selection Excel: [INSERT EDITABLE SHARED EXCEL LINK]
 
-Your instructor will provide a fake test account and random temporary password privately. Change it after first login. Do not use or publish real university passwords/student records.
+STEP 2 — REVIEW YOUR ASSIGNMENT
+Read the General Project Specification and the Team Brief corresponding to the group you selected. Each group has its own module, required features, and acceptance test. Check docs/PROJECT_SPECIFICATION.md and docs/Team_Briefs/ in the repository, or the Word files attached to this Blackboard post.
 
-Submission: GitHub team branch / Pull Request, working module source code, team-owned SQL schema and seed data, README and test cases, final integrated demonstration.
+STEP 3 — DOWNLOAD AND SET UP THE STARTER
+Open the GitHub repository, clone it using GitHub Desktop, and follow the tutorial video for running the project locally with XAMPP, PHP and MariaDB. GitHub is for managing the source code; it does not run the PHP/database application by itself.
 
-GitHub Pages previews static HTML/CSS only. The full application (PHP + MariaDB) must run locally on an appropriate server (XAMPP/Apache or university-approved PHP hosting).
+GitHub repository: [INSERT REPOSITORY LINK]
+Setup tutorial video: [ATTACH VIDEO OR INSERT BLACKBOARD LINK]
 
-Due dates and grades will be announced on Blackboard.
+STEP 4 — DEVELOP YOUR MODULE
+Work on your assigned folder under public/modules/, implement working HTML/CSS/JavaScript/Fetch, PHP and MariaDB features, and use the shared authentication and permissions. Work in your team's GitHub branch. Do not modify the instructor-owned app/, config/, authentication, or core database files. Coordinate with teams whose data your module uses.
+
+FINAL SUBMISSION
+There are NO intermediate milestones. Submit your working module, GitHub branch/Pull Request, SQL schema and sample data, README, tests, and a short screen-recorded demonstration video together by the deadline shown in Blackboard.
+
+Final deadline: [INSERT DATE AND TIME]
+
+The project is worth 25% of the course grade. The official rubric is: Functionality 50%, User Interface 20%, Code Quality 10%, Innovation 10%, and Presentation 10%.
+
+Please choose your group in the shared Excel before beginning development. If you cannot access the repository or spreadsheet, contact me through Blackboard.
+
+Best wishes,
+CPIT405 Course Instructor

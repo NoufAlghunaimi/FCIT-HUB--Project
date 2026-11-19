@@ -13,7 +13,7 @@
 1. Read future events from the database and show dates/times.
 2. Display the event list and a simple calendar-like date grouping or calendar grid.
 3. Filter by event type and date (no external calendar library required).
-4. Create an event with title, dates, location, and optional capacity.
+4. Create an event with title, dates, location, and optional capacity; start new events with `pending` status until Admin approval.
 5. Edit event information and archive cancelled/completed entries.
 6. Expose stable event IDs for B1 event registration.
 
@@ -21,14 +21,14 @@
 
 - **Module endpoint:** `/api/events.php`.
 - **Database tables:** `events(id, title, description, event_type, start_at, end_at, location, capacity, club_id, status, created_by)`.
-- **Integration:** Team B1 uses events.id; Team A3 may supply optional clubs.id. Pre-seeded IDs are available before integration.
+- **Integration:** Team B1 uses events.id only for approved/published events; Team B5 approves pending events. Team A3 may supply optional clubs.id. Use pre-seeded IDs before integration.
 - Implement a responsive UI, client-side validation, PHP+MariaDB CRUD, at least one `fetch()`/JSON interaction, and meaningful search/filter.
 - Validate on the server, use PDO prepared statements, and check roles for management actions.
 - Document seed data and five test cases.
 
 ## Acceptance demonstration
 
-A committee member posts “Cybersecurity Workshop”. Students locate it in Upcoming Events. Team B1 can register a demo student for that event by referencing event_id.
+A committee member submits “Cybersecurity Workshop”; Team B5 approves the event; students then locate it in Upcoming Events. Team B1 can register a demo student for that event by referencing event_id.
 
 ## Optional only after core functionality
 

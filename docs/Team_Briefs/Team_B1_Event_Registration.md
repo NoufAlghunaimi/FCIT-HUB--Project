@@ -14,7 +14,7 @@
 2. Register a demo student for a selected event and save a record.
 3. Prevent duplicate active registration for the same student/event.
 4. Show My Registrations using stored database records.
-5. Cancel a registration by updating its status to cancelled.
+5. Cancel a registration by updating its status to `cancelled`. If the student registers again, reactivate that same record rather than inserting a duplicate (`UNIQUE(event_id, user_id)`).
 6. Display an organizer view showing attendee counts and names from demo accounts.
 
 ## Technical contract

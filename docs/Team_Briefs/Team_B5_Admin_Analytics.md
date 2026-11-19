@@ -11,7 +11,7 @@
 
 ## Step-by-step tasks
 1. Display counts from real database tables (at minimum announcements, events, registrations).
-2. List pending announcements and events using their agreed status values.
+2. List pending announcements and events using the shared states `pending`, `published` and `archived` agreed with A1 and A2.
 3. Approve or archive an announcement and event; changes must persist in the originating tables.
 4. Create, read, edit, and remove admin moderation notes (team-owned table).
 5. Protect admin endpoints using the shared demo admin session/role checks.

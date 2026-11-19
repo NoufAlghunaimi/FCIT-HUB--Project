@@ -468,19 +468,13 @@ For every module below, implement its own interface, PHP processing, MariaDB per
 
 **Optional enhancement (after core work):** Additional metrics for approved achievements and Q&A activity.
 
-## 7. Suggested milestones (date-neutral; instructor assigns deadlines)
+## 7. Project timeline & final submission
 
-The project is built incrementally as CPIT405 topics are covered. Teams submit evidence after each milestone instead of waiting until the final week.
+**Duration:** Two weeks after the project is assigned. The exact final submission date and time will be posted in Blackboard.
 
-| Milestone | What to deliver | Review/check |
-|---|---|---|
-| M1 — Scope & UI | Team membership, user stories, sitemap, 2–3 static screens, table definitions | Instructor approves boundaries and avoids duplicate work |
-| M2 — Frontend behavior | Responsive UI, DOM actions, form validation, mock JSON sample | Demonstrate meaningful interactions and mobile view |
-| M3 — PHP & MariaDB | SQL schema + seed, database connection, working CRUD in PHP | Create/edit/archive records and verify from database |
-| M4 — AJAX & integration | Fetch/JSON, search/filter, shared layout, linked module IDs, pull request | Two modules work together and data persists on refresh |
-| M5 — Final demo & handover | Integrated prototype, README, test cases, known issues, final presentation | Each team demos CRUD, AJAX and one cross-module flow |
+Students begin the project after completing the CPIT405 course topics. Each team works on its assigned module using the shared GitHub starter and instructor-provided authentication core.
 
-**Instructor scheduling note:** These milestones are phases, not promised calendar weeks. Adjust their dates and weights to the remaining teaching schedule and when PHP/MySQL is introduced.
+**One final submission only:** There are no M1–M5 milestones and no separate intermediate submissions. Teams are expected to coordinate during development, especially where one module depends on another. Submit the working module, GitHub branch/Pull Request, module README, team-owned SQL/seed files, test cases and short demonstration video together at the Blackboard deadline (see Section 9).
 
 ## 8. Integration protocol (important)
 
@@ -489,13 +483,13 @@ The project is built incrementally as CPIT405 topics are covered. Teams submit e
 3. Create feature branches (`team-A1-announcements`, `team-B1-registrations`, etc.). Submit pull requests; do not force-push shared `main`.
 4. APIs use the same JSON response contract and sample user/event IDs.
 5. Dependencies are tested using **seeded data** first. B1 must not wait for A2 to finish the Event pages to begin.
-6. The integration group checks navigation, shared CSS collisions, DB foreign keys, endpoint formats, and console/server errors.
+6. Team representatives and the instructor check navigation, shared CSS collisions, DB foreign keys, endpoint formats, and console/server errors.
 7. After a merge, run a simple smoke test for **one example from each of the ten modules**.
 
 ### Required cross-module demo journeys
 
-- **Journey 1:** A2 creates/publishes an event → B1 registers a demo student → B5 dashboard counts the registration.
-- **Journey 2:** A1 publishes an announcement → B5 admin moderation updates its status → public announcement list reflects the change.
+- **Journey 1:** A2 creates a pending event → B5 approves it → B1 registers a demo student → B5 dashboard counts the registration.
+- **Journey 2:** A1 creates a pending announcement → B5 approves it → the public announcement list displays the approved item.
 - **Journey 3 (optional):** A3 publishes a club profile → A2 links a club-hosted event by `club_id`.
 
 No student should be penalized because another team is late: grade each module's stand-alone functionality with seeded data, as well as its own contribution to integration.
@@ -507,24 +501,23 @@ No student should be penalized because another team is late: grade each module's
 3. **SQL files:** team's table definitions, sample data, and any needed relations; no `DROP DATABASE` statements against shared database.
 4. **Working demo:** link to PHP-capable hosting **or** instructor-observed local Apache/PHP/MariaDB demonstration. A static HTML/CSS preview alone is insufficient for full-stack grading.
 5. **Test evidence:** at least 5 test cases including normal CRUD, invalid input, search/filter, role protection, and an AJAX action.
-6. **Short demonstration:** 5–7 minutes per team; every member explains at least one implemented part and answers a technical question.
+6. **Short demonstration video:** Each team submits a brief screen recording showing the working module; every member should be able to explain an implemented part and answer a technical question. The instructor announces any presentation details.
 7. **Integration evidence:** a short note identifying which other module consumes or supplies its data (or stating no dependency).
 
 **Individual accountability:** Keep a brief contribution log (commits/issues/tasks). The instructor may use individual questions or peer feedback to distinguish team and individual effort.
 
-## 10. Assessment rubric (recommended; subject to instructor approval)
+## 10. Official assessment rubric — project worth 25% of course grade
 
-| Group implementation criteria | Weight |
-|---|---:|
-| Functional requirements and user flow | 20% |
-| PHP + MariaDB persistence, CRUD, validation | 25% |
-| JavaScript, DOM, Fetch/AJAX and JSON | 20% |
-| Responsive UI, usability and accessibility | 10% |
-| Integration, naming conventions and reliability | 15% |
-| GitHub, README, test cases, demo quality | 10% |
-| **Total** | **100%** |
+| Criterion | Weight within project | Equivalent marks out of 25 |
+|---|---:|---:|
+| **Functionality** — module features, PHP/MariaDB CRUD, validation, Fetch/JSON, integration and GitHub collaboration | **50%** | **12.5** |
+| **User Interface** — responsive design, consistency, usability | **20%** | **5.0** |
+| **Code Quality** — maintainable code, structure and best practices | **10%** | **2.5** |
+| **Innovation** — useful enhancements beyond basic functionality | **10%** | **2.5** |
+| **Presentation** — explanation and working demonstration | **10%** | **2.5** |
+| **Total** | **100%** | **25** |
 
-A possible individual adjustment is **75% group implementation + 25% individual demonstration/contribution**; this is a recommendation for the instructor and not a declared course grade policy.
+**Important:** GitHub and integration are considered within **Functionality**; they are **not** separate grading categories. The project constitutes **25% of the total CPIT405 course grade**. No separate 75/25 group/individual grading adjustment is prescribed here.
 
 ## 11. What is OUT OF SCOPE for this semester prototype
 

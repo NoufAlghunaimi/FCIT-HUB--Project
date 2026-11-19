@@ -14,13 +14,13 @@
 2. Search/filter by the club name and focus area.
 3. Create and update a demo club profile or club announcement with validation.
 4. Read posts attached to the selected club.
-5. Edit and archive a club post, without deleting other clubs’ content.
+5. Edit and archive a club post only for the coordinator's own club (or as Admin); verify ownership by `clubs.owner_user_id` in the database, not by an ID sent from the browser.
 6. Optionally show events from Team A2 using club_id when integrated.
 
 ## Technical contract
 
 - **Module endpoint:** `/api/clubs.php`.
-- **Database tables:** `clubs(id, name, description, category, contact_url, status, created_at); club_posts(id, club_id, title, body, status, created_at)`.
+- **Database tables:** `clubs(id, name, description, category, contact_url, status, owner_user_id, created_at); club_posts(id, club_id, author_user_id, title, body, status, created_at)`.
 - **Integration:** Team A2 has optional events.club_id. Do not duplicate the Events table.
 - Implement a responsive UI, client-side validation, PHP+MariaDB CRUD, at least one `fetch()`/JSON interaction, and meaningful search/filter.
 - Validate on the server, use PDO prepared statements, and check roles for management actions.
