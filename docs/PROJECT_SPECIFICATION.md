@@ -1,5 +1,5 @@
 # FCIT Student Hub
-## CPIT405 Collaborative Semester Project — Student Specification
+## CPIT405 Collaborative Final Project — Student Specification
 
 **Faculty of Computing & Information Technology (FCIT)**  
 **Platform concept:** Connect · Discover · Participate · Grow  
@@ -29,7 +29,7 @@ The instructor provides an **HTML/CSS starter with shared Login, demo user accou
 | Faculty / Committee Publisher | Create and update announcements, events, opportunities, and resources | May be subject to content moderation |
 | Admin | Moderate selected content and view activity dashboard | Admin functions must not be accessible to student role |
 
-For the course, use **instructor-generated synthetic accounts** (fake student numbers/email) and the supplied PHP session contract. The core authentication is implemented in `app/` and the pages in `public/auth/`. Each account receives a temporary random password which must be changed on first login. Never use real university credentials or personal records. See `docs/students/USING_SHARED_AUTH.md` and `docs/students/PERMISSIONS_MATRIX.md`.
+For the course, use **instructor-provided synthetic account generation** for local XAMPP (or privately assigned demo accounts on an instructor-hosted server) and the supplied PHP session contract. The core authentication is implemented in `app/` and the pages in `public/auth/`. Each account receives a temporary random password which must be changed on first login. Never use real university credentials or personal records. See `docs/students/USING_SHARED_AUTH.md` and `docs/students/PERMISSIONS_MATRIX.md`.
 
 ## 2. Team allocation
 
@@ -107,7 +107,7 @@ fcit-student-hub/
 │   ├── A1_announcements.sql      # Team-owned schema (added by team)
 │   ├── A2_events.sql             # Team-owned schema (added by team)
 │   └── ...
-├── scripts/seed_demo_users.php    # Instructor seeds synthetic accounts
+├── scripts/seed_demo_users.php    # Instructor-provided CLI generator; local demo accounts
 ├── docs/Team_Briefs/             # Team requirements
 └── README.md
 ```
@@ -121,7 +121,7 @@ fcit-student-hub/
 ### Static GitHub starter vs. full-stack deployment
 
 - **Starter repository:** HTML/CSS design pages plus shared instructor PHP authentication. The full stack is NOT executable on GitHub Pages; serve `public/` through PHP/Apache for testing. A separate static preview may be used without relying on authentication.
-- **Semester full-stack deliverable:** PHP + MariaDB requires a **PHP-capable web server** (for example Apache/XAMPP locally or university-approved PHP hosting) plus a database.
+- **Final full-stack deliverable:** PHP + MariaDB requires a **PHP-capable web server** (for example Apache/XAMPP locally or university-approved PHP hosting) plus a database.
 - Static prototypes may be demonstrated as design progress only; functional grading requires actual PHP/database operations in an appropriate environment.
 
 ## 5. Shared database and API conventions
@@ -252,10 +252,10 @@ For every module below, implement its own interface, PHP processing, MariaDB per
 2. Search/filter by the club name and focus area.
 3. Create and update a demo club profile or club announcement with validation.
 4. Read posts attached to the selected club.
-5. Edit and archive a club post, without deleting other clubs’ content.
+5. Edit and archive a club post only for the assigned club coordinator (or Admin), checking `clubs.owner_user_id` against the PHP session.
 6. Optionally show events from Team A2 using club_id when integrated.
 
-**Primary database tables:** `clubs(id, name, description, category, contact_url, status, created_at); club_posts(id, club_id, title, body, status, created_at)`.
+**Primary database tables:** `clubs(id, name, description, category, contact_url, status, owner_user_id, created_at); club_posts(id, club_id, author_user_id, title, body, status, created_at)`.
 
 **Main API:** `/api/clubs.php` (list/detail/create/update/archive or module-appropriate actions).
 
@@ -339,7 +339,7 @@ For every module below, implement its own interface, PHP processing, MariaDB per
 2. Register a demo student for a selected event and save a record.
 3. Prevent duplicate active registration for the same student/event.
 4. Show My Registrations using stored database records.
-5. Cancel a registration by updating its status to cancelled.
+5. Cancel a registration by updating its status to `cancelled`; on re-registration reactivate the same row (enforce `UNIQUE(event_id, user_id)`).
 6. Display an organizer view showing attendee counts and names from demo accounts.
 
 **Primary database tables:** `event_registrations(id, event_id, user_id, status, registered_at, updated_at), UNIQUE(event_id, user_id)`.
@@ -385,18 +385,18 @@ For every module below, implement its own interface, PHP processing, MariaDB per
 
 **Mission:** Gather student opinions and collect feedback after events.
 
-**User story:** Students vote once in a poll and view results; organizers publish polls and collect event feedback.
+**User story:** Students vote once in a poll and view results; an Admin manages polls while students submit event feedback.
 
 **Required pages / views:**
 1. Active polls list and a voting form.
 2. Results view with counts/percentages.
-3. Organizer form to manage polls and view feedback.
+3. Admin form to manage polls and view feedback.
 
 **Required functions (all mandatory):**
 1. Display a poll and its choices from the database.
 2. Let a demo student vote; save and refresh the results using AJAX.
 3. Prevent voting more than once per account per poll on the server.
-4. Create/edit/close a poll using a simple organizer form.
+4. Create/edit/close a poll using a simple **Admin** form protected by the existing `moderation.review` permission (not a new `polls.manage` permission).
 5. Submit feedback for a seeded event using a 1–5 rating and optional text.
 6. Show the results as counts/percentages and a feedback list or summary.
 
@@ -406,7 +406,7 @@ For every module below, implement its own interface, PHP processing, MariaDB per
 
 **Integration dependency:** Uses users.id and optional events.id (A2); seed sample events initially.
 
-**Acceptance test:** A student votes in a poll. The results change and remain after refresh. A second vote is rejected. An organizer closes the poll and new votes are blocked.
+**Acceptance test:** A student votes in a poll. The results change and remain after refresh. A second vote is rejected. An Admin closes the poll and new votes are blocked.
 
 **Optional enhancement (after core work):** Small visualization chart using plain CSS; prevent duplicate event feedback.
 

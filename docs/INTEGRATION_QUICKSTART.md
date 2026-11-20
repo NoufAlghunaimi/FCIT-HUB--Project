@@ -18,8 +18,8 @@
 6. Create a feature branch, use Pull Requests and get approval before editing shared folders.
 
 ## Running and testing
-- **PHP 8.1+ / MySQL or MariaDB / PDO MySQL required.** Start the server with `php -S localhost:8000 -t public` after importing schema and demo accounts.
-- Open `/auth/login.php` and change your temporary password first.
+- **PHP 8.1+ / MySQL or MariaDB / PDO MySQL required.** From the repository root, start the alternative PHP development server with `php -S localhost:8000 -t public dev_router.php` after importing the SQL schema, creating local config (`base_path` = `''`) and setting up demo accounts; or run Apache/MySQL in XAMPP with `base_path` = `/fcit-student-hub/public`.
+- On the PHP built-in server, open `http://localhost:8000/auth/login.php`; on XAMPP, open `http://localhost/fcit-student-hub/public/auth/login.php`. Change your one-time temporary password before testing. See `docs/students/USING_SHARED_AUTH.md` for the local-vs-shared account instructions.
 - The static HTML placeholders remain viewable but are not working forms or DB modules until teams implement them.
 - **GitHub Pages does not execute PHP/MariaDB.** Do not use GitHub Pages as the full-stack test environment.
 

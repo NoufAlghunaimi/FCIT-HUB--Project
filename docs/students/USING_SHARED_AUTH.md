@@ -6,13 +6,25 @@ You are **not responsible for building Login, Logout, User Registration, Passwor
 
 ## 1. What you receive
 
-- Shared demo accounts with assigned roles and a temporary password.
+- An instructor-provided **demo account generator** for local development, or privately assigned demo credentials if the instructor uses a shared test server.
 - Login at `auth/login.php` and change-password page.
 - Protected PHP session and user retrieval.
 - `app/bootstrap.php` for database connection, authentication, permissions, and CSRF support.
 - Common `users.id` for cross-team database relations.
 
-**Never use your real student ID, university password, or personal email in demo code.** The numbers provided by the instructor are fictional.
+**Never use your real student ID, university password, or personal email in demo code.** All demo numbers and emails must be fictional.
+
+### Setting up demo users: local versus shared server
+
+- **Individual/local XAMPP database:** After importing `database/00_core.sql` and configuring `config/app.local.php`, you may run `scripts/seed_demo_users.php` **from the project root in PowerShell, as instructed by the instructor**:
+
+  ```powershell
+  & "C:\xampp\php\php.exe" ".\scripts\seed_demo_users.php"
+  ```
+
+  This creates **five synthetic test accounts in your own local database** and prints their one-time temporary passwords. Save them privately. The seeder will not print old passwords for users it finds already created. These local passwords are not valid on the instructor's computer or another server. Do not put passwords or terminal output in GitHub/Blackboard.
+- **Instructor-hosted shared database:** Use the test account details the instructor shares **privately**. Do **not** run a local seeder against the shared database unless the instructor explicitly directs you to do so.
+- **Never use real university credentials.** The seed script is provided by the instructor and must not be modified by student teams. For class use, your database should hold only fictional demo records.
 
 ## 2. Project structure
 
@@ -126,7 +138,7 @@ $user = require_owner_or_admin($clubOwnerUserId, 'clubs.manage_own');
 
 ## 8. Testing checklist
 
-- [ ] Login with the account provided by the instructor.
+- [ ] Login with your locally generated demo account (or instructor-assigned credentials for an explicitly shared server).
 - [ ] Change the temporary password on first login.
 - [ ] Your new PHP page blocks visitors who are not logged in.
 - [ ] A Student cannot use Publisher/Admin endpoints.

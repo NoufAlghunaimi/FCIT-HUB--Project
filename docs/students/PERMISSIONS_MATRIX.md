@@ -37,6 +37,6 @@ $user = require_permission('announcements.create');
 - A5 Resources — Publisher creates and manages.
 - B1 Registration — Any logged-in Student role; check that students can only manage their own registration.
 - B2 Q&A — Logged-in users can ask; moderator controls publication.
-- B3 Feedback — Logged-in users submit; avoid duplicate votes/feedback.
-- B4 Achievements — Logged-in users submit; Admin reviews before published display.
+- B3 Polls & Feedback — Students vote (`polls.vote`) and submit event feedback (`feedback.submit`). Admin manages polls with the existing `moderation.review` permission. Prevent duplicate votes on the server.
+- B4 Achievements — Logged-in users submit (`achievements.submit`); only Admin reviewers using `moderation.review` approve or reject before public display.
 - B5 Analytics — Admin-only access to administrative statistics and moderation. **Login and account management are instructor-provided**.

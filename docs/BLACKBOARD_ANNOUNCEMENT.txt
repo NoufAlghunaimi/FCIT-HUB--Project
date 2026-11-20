@@ -1,4 +1,4 @@
-CPIT405 Semester Project — FCIT Student Hub | Getting Started & Group Selection
+CPIT405 Final Project — FCIT Student Hub | Getting Started & Group Selection
 
 Dear Students,
 
@@ -20,6 +20,10 @@ Open the GitHub repository, clone it using GitHub Desktop, and follow the tutori
 
 GitHub repository: [INSERT REPOSITORY LINK]
 Setup tutorial video: [ATTACH VIDEO OR INSERT BLACKBOARD LINK]
+
+
+DEMO LOGIN (LOCAL VS SHARED SERVER)
+If you run the project on your own XAMPP database, follow docs/students/USING_SHARED_AUTH.md: import the core SQL, configure your local app.local.php, and (when instructed) run the instructor-provided seed_demo_users.php to generate fictional demo users and one-time passwords on your computer. Do not post these passwords or local database credentials on GitHub. If we use a shared class server, I will send the shared-server login details privately.
 
 STEP 4 — DEVELOP YOUR MODULE
 Work on your assigned folder under public/modules/, implement working HTML/CSS/JavaScript/Fetch, PHP and MariaDB features, and use the shared authentication and permissions. Work in your team's GitHub branch. Do not modify the instructor-owned app/, config/, authentication, or core database files. Coordinate with teams whose data your module uses.

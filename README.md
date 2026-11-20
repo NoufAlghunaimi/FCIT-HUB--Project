@@ -1,80 +1,99 @@
-# FCIT Student Hub — CPIT405 Shared Starter + Instructor Authentication Core
+# FCIT Student Hub — CPIT405 Final Project
 
-> **Academic prototype / demonstration accounts only. Not approved for real university use.**
+> **Academic prototype only. Use fictional accounts and sample data; this is not an official university service.**
 
-This repository combines the original instructor-provided HTML/CSS starter (10 teams) with an **instructor-built authentication core**. The teams do **not** implement login, password hashing, account creation, or RBAC; they implement their own module logic on top of the shared contract.
+One shared web application, built by **10 groups across two CPIT405 sections**. The instructor provides the HTML/CSS starter and the **shared Authentication & Authorization codebase**; each team develops one full-stack module using **HTML, CSS, JavaScript/Fetch, PHP and MariaDB**.
 
-## Repository structure
+**Important:** The provided `index.html` pages are **design starters**. They do not yet implement team CRUD, API endpoints or module database tables. Those are student assignments. You do **not** need to build Login, Logout, Password Management, Roles or User Accounts.
+
+## 1. Which group develops which module?
+
+| Section | Team | Module / working directory | Team size | Detailed assignment |
+|---|---|---|---:|---|
+| 1 | A1 | `public/modules/announcements/` | 4 | [A1 brief](docs/Team_Briefs/Team_A1_Announcements.md) |
+| 1 | A2 | `public/modules/events/` | 4 | [A2 brief](docs/Team_Briefs/Team_A2_Events_Calendar.md) |
+| 1 | A3 | `public/modules/clubs/` | 4 | [A3 brief](docs/Team_Briefs/Team_A3_Student_Clubs.md) |
+| 1 | A4 | `public/modules/opportunities/` | 4 | [A4 brief](docs/Team_Briefs/Team_A4_Opportunities.md) |
+| 1 | A5 | `public/modules/resources/` | 3 | [A5 brief](docs/Team_Briefs/Team_A5_Resources_Guides.md) |
+| 2 | B1 | `public/modules/registrations/` | 4 | [B1 brief](docs/Team_Briefs/Team_B1_Event_Registration.md) |
+| 2 | B2 | `public/modules/questions/` | 4 | [B2 brief](docs/Team_Briefs/Team_B2_Student_Q&A.md) |
+| 2 | B3 | `public/modules/feedback/` | 4 | [B3 brief](docs/Team_Briefs/Team_B3_Polls_Feedback.md) |
+| 2 | B4 | `public/modules/achievements/` | 4 | [B4 brief](docs/Team_Briefs/Team_B4_Student_Achievements.md) |
+| 2 | B5 | `public/modules/admin/` | 3 | [B5 brief](docs/Team_Briefs/Team_B5_Admin_Analytics.md) |
+
+Select **one** team and enter your full name in an available yellow cell in the **shared Excel link published on Blackboard**. Do not download separate copies of that spreadsheet or change another student’s entry.
+
+## 2. Project files — who can change them?
 
 ```text
-fcit-student-hub/
-├── public/                         # Website document root (only this folder is served)
-│   ├── index.html                  # Original static homepage
-│   ├── assets/css/common.css       # Original design system
-│   ├── modules/{...}/             # 10 team HTML/CSS placeholders
-│   ├── auth/                       # Instructor sign in, change password, sign out
-│   ├── admin/accounts.php          # Instructor-managed DEMO accounts
-│   ├── api/auth/me.php             # Session user / CSRF token
-│   └── api/demo/protected.php      # Permission check demo (no saved records)
-├── app/                            # Instructor shared PHP bootstrap, sessions, PDO, RBAC
-├── config/app.example.php          # Copy to app.local.php; NOT tracked
-├── database/00_core.sql            # Instructor-owned shared accounts/roles tables
-├── scripts/seed_demo_users.php     # CLI-only demo user bootstrap
-└── docs/
-    ├── instructor/SETUP_CHECKLIST_AR.md
-    ├── instructor/INSTRUCTOR_RESPONSIBILITIES_AR.md
-    ├── students/USING_SHARED_AUTH.md
-    ├── students/PERMISSIONS_MATRIX.md
-    ├── PROJECT_SPECIFICATION.md
-    └── Team_Briefs/
+FCIT-Hub/
+├── index.php                 # Redirects XAMPP visitors to public/ (if included)
+├── .htaccess                 # Apache protection for internal directories (if included)
+├── public/
+│   ├── index.html            # Shared homepage (instructor-provided)
+│   ├── assets/css/common.css # Shared design system
+│   ├── modules/              # 10 student-team folders
+│   ├── api/                  # Instructor API + new team API files
+│   ├── auth/                 # Instructor Login / Logout / Password Change
+│   └── admin/accounts.php    # INSTRUCTOR ONLY: demo account management
+├── app/                      # INSTRUCTOR ONLY: PHP authentication, PDO, CSRF, permissions
+├── config/app.example.php    # Configuration template; local secret is not committed
+├── database/00_core.sql      # INSTRUCTOR ONLY: users, roles and user_roles
+├── scripts/seed_demo_users.php # Supplied local CLI demo-account setup script
+├── docs/Team_Briefs/       # Team-by-team requirements
+└── docs/students/          # Authentication / permissions instructions
 ```
 
-## Instructor starts here
+- **Team edits:** Your assigned `public/modules/<folder>/`, your own API under `public/api/`, and your own SQL/seed script under `database/`. Update **your team README** with implemented features, setup instructions and known limitations.
+- **Instructor-owned (do not edit):** `app/`, `config/` templates, `database/00_core.sql`, `public/auth/`, `public/api/auth/`, `public/admin/accounts.php`, `scripts/` and shared CSS unless changes are approved.
+- Keep `config/app.local.php`, database passwords and generated temporary passwords **out of GitHub**. The provided `.gitignore` excludes the local configuration file.
 
-1. Follow `docs/instructor/SETUP_CHECKLIST_AR.md` (database, PHP extension, config, CLI seed).
-2. Put `public/` behind a PHP-capable server (PHP 8.1+ and MariaDB/MySQL via PDO MySQL).
-3. Verify login, **forced password change**, role checks, and admin demo user creation with the included test checklist.
-4. Share demo passwords **privately and individually**. Never commit `config/app.local.php` or terminal password output.
+## 3. Run the project locally (Windows / XAMPP)
 
-## Students start here
+**Prerequisites:** GitHub Desktop, VS Code, XAMPP with Apache + MariaDB/MySQL (and PHP with `pdo_mysql`). GitHub stores source files but does **not** run PHP or a MariaDB database.
 
-1. Review `docs/students/USING_SHARED_AUTH.md` and your assigned `docs/Team_Briefs/Team_*.md`.
-2. Modify only your module's pages, PHP/API files, and team-owned SQL. Shared `app/`, `config/`, `database/00_core.sql`, and `public/auth/` are **instructor-owned**.
-3. Login using your assigned dummy account (do not use real university credentials).
-4. Use server-side `require_login()` or `require_permission()` in the module PHP pages and APIs.
-5. Complete the full-stack module with JavaScript/Fetch + PHP + MariaDB. Instructor auth does not provide modules' CRUD automatically.
+1. Clone the repository in GitHub Desktop into `C:\xampp\htdocs\fcit-student-hub` (or copy your cloned repository there, keeping the `.git` directory if you want that copy to stay linked to GitHub). Ensure there is only **one** project folder level.
+2. Start **Apache** and **MySQL** in XAMPP.
+3. Open `http://localhost/phpmyadmin`, use **Import** and choose `database/00_core.sql`. This script creates the `fcit_student_hub` database and shared `users`, `roles`, `user_roles` tables. **Each team later adds its own tables.**
+4. In `config/`, copy `app.example.php` to `app.local.php` and edit it to match **your local** MariaDB connection. For a project at the XAMPP path above, use `'base_path' => '/fcit-student-hub/public'`. The template contains placeholder DB credentials; they are not working login details. Never push `app.local.php`.
+5. **Local demo accounts:** With instructor permission, run the supplied seeder from the project root in PowerShell:
 
-## Development commands (after database setup)
+   ```powershell
+   & "C:\xampp\php\php.exe" ".\scripts\seed_demo_users.php"
+   ```
+
+   This generates **five fictional test users in your own local database**, with temporary passwords printed **once**. Save them privately. The script will not display old passwords again if the users already exist. A different computer has a different database and therefore different local passwords. **Do not share or commit these passwords.**
+6. Visit `http://localhost/fcit-student-hub/` if the root `index.php` redirect is present, or use the direct address `http://localhost/fcit-student-hub/public/`. Login at `http://localhost/fcit-student-hub/public/auth/login.php`; change the temporary password when prompted.
+
+**Shared class server instead of local XAMPP:** If the instructor later supplies a single shared server, use the **private credentials supplied for that server**. Your local seeder accounts will not work automatically on a different server. Do not run the local seeder against the shared production or class server unless explicitly instructed.
+
+### Alternative: PHP built-in development server
+
+After setting `'base_path' => ''` in your **local** config and importing SQL, open a terminal at the repository root and run:
 
 ```bash
-# from repository root
-cp config/app.example.php config/app.local.php
-# edit config/app.local.php with your local database credentials
-# import database/00_core.sql into MariaDB using mysql CLI/phpMyAdmin
-php scripts/seed_demo_users.php
 php -S localhost:8000 -t public dev_router.php
 ```
 
-Visit `http://localhost:8000/auth/login.php`. When using XAMPP without a virtual host, the local URL is usually `http://localhost/fcit-student-hub/public/auth/login.php`; in that case set `base_path` to `/fcit-student-hub/public` in your local config.
+Then visit `http://localhost:8000/` and `http://localhost:8000/auth/login.php`. This is an alternative to Apache for local testing, not a public deployment configuration.
 
-**GitHub Pages / Vercel static hosting does not execute PHP or manage MariaDB.** Use them only for static HTML/CSS previews. Deploy the full-stack application only to a properly configured PHP server with MariaDB. Do not publish live student details.
+## 4. Work with GitHub
 
-## Instructor-provided roles
+1. Work on a feature branch (example: `team-b3-feedback`) rather than committing directly to `main`.
+2. Edit your own module folder, API and team-owned SQL; coordinate IDs, APIs and status values with related teams.
+3. Commit your changes, **Push origin**, then open a **Pull Request** for instructor review and integration. Do not merge another group’s changes yourself.
+4. Keep the original shared authentication code intact; use its session and permissions from PHP.
 
-- Student — activity registration, questions, feedback, votes, achievement submission.
-- Club Coordinator — student abilities plus **own-club** content (module must verify ownership).
-- Publisher — announcements, events, opportunities, and resources.
-- Admin — moderation and account-management permissions.
+See [integration rules](docs/INTEGRATION_QUICKSTART.md), [shared auth instructions](docs/students/USING_SHARED_AUTH.md) and [permissions matrix](docs/students/PERMISSIONS_MATRIX.md).
 
-See `docs/students/PERMISSIONS_MATRIX.md` for exact permission strings and the cross-team rules.
+## 5. Common requirements and final submission
 
-## Scope & limitations
+Each module needs responsive HTML/CSS; working JavaScript DOM behavior and validation; at least one **Fetch/JSON** feature; PHP with prepared SQL queries and server-side authorization; MariaDB persistence; meaningful **Create, Read, Update, Delete or Archive**; and search/filter. Cross-team integration and a short README/test list are also required.
 
-- Account creation uses generated random temporary passwords, `password_hash()` and `password_verify()`.
-- A demo user's first successful sign-in requires a password change.
-- PHP sessions, strict session IDs, CSRF tokens, prepared database queries and role checks are instructor-provided.
-- This does **not** provide: real student import, email verification, SSO, email-based reset, full anti-abuse controls, robust security monitoring, or a production security assessment.
-- Users may hold multiple roles. Own-entity authorization must be implemented inside each module.
-- All data is synthetic; email addresses use `.test` domains.
+- **One final submission**, with **no M1–M5 intermediate milestones**. The exact deadline is announced **on Blackboard**.
+- Submit your working code via GitHub branch/Pull Request, your module SQL/schema and seed data, updated README, test cases, and a short screen-recorded demonstration video.
+- This project is **25% of CPIT405**. Official rubric **within the project**: Functionality **50%**, User Interface **20%**, Code Quality **10%**, Innovation **10%**, Presentation **10%**. GitHub and integration count **within Functionality**, not as new rubric categories.
 
-See `docs/instructor/INSTRUCTOR_RESPONSIBILITIES_AR.md` for what the instructor needs to do before class and what must be held back for a real institutional launch.
+The authoritative specifications are [General Project Specification](docs/PROJECT_SPECIFICATION.md) and your [Team Brief](docs/Team_Briefs/). If you encounter a difference, contact the instructor **before** changing the shared schema or permissions.
+
+**Security and privacy:** Use synthetic test data only. This starter is not cleared for official registration or real university SSO. GitHub Pages and static Vercel previews cannot run the PHP/MariaDB backend.
