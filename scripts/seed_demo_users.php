@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
-// INSTRUCTOR-ONLY CLI SEEDER. Run AFTER database/00_core.sql is imported.
+// INSTRUCTOR-PROVIDED CLI SEEDER. Teams may run on their OWN LOCAL test DB only.
+// Run AFTER database/00_core.sql is imported; do NOT run on a shared server without instructor approval.
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit('CLI only');
@@ -46,4 +47,4 @@ foreach ($templates as [$name, $number, $email, $roles]) {
         throw $error;
     }
 }
-fwrite(STDOUT, "\nStore these one-time passwords securely and send each demo password privately. Everyone changes password at first login.\n");
+fwrite(STDOUT, "\nThese passwords work only on this local database. Keep them private and NEVER post them on GitHub or Blackboard. Change each temporary password at first login.\n");

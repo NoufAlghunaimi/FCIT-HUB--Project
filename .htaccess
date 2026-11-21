@@ -1,0 +1,11 @@
+# Apache / XAMPP: allow only public/ and the root redirect.
+# Requires AllowOverride All and mod_rewrite enabled (normal XAMPP defaults).
+# For actual deployment, set DocumentRoot directly to public/ instead.
+Options -Indexes
+DirectoryIndex index.php index.html
+# Require mod_rewrite; if absent, fail closed rather than exposing private files.
+RewriteEngine On
+RewriteRule ^$ - [L]
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^ - [F,L]

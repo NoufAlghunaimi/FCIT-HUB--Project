@@ -2,6 +2,13 @@ from pathlib import Path
 from html.parser import HTMLParser
 root=Path(__file__).resolve().parents[1]
 assert (root/'config/app.example.php').exists()
+assert (root/'.htaccess').exists(), 'Root Apache protection missing'
+for private_folder in ('app','config','database','docs','scripts','tests'):
+    assert (root/private_folder/'.htaccess').exists(), f'Missing protection: {private_folder}'
+assert 'poll_votes, event_feedback' in (root/'public/modules/feedback/index.html').read_text()
+assert 'moderation_notes' in (root/'public/modules/admin/index.html').read_text()
+assert 'Use shared users.id' in (root/'public/modules/questions/index.html').read_text()
+assert 'An Admin reviews submissions' in (root/'public/modules/achievements/index.html').read_text()
 assert not (root/'config/app.local.php').exists(), 'Secret config must not be packaged'
 modules=sorted((root/'public/modules').glob('*/index.html'))
 assert len(modules)==10,len(modules)

@@ -27,8 +27,8 @@ Select **one** team and enter your full name in an available yellow cell in the 
 
 ```text
 FCIT-Hub/
-├── index.php                 # Redirects XAMPP visitors to public/ (if included)
-├── .htaccess                 # Apache protection for internal directories (if included)
+├── index.php                 # Redirects XAMPP visitors to public/
+├── .htaccess                 # Apache protection for internal directories (included)
 ├── public/
 │   ├── index.html            # Shared homepage (instructor-provided)
 │   ├── assets/css/common.css # Shared design system
@@ -55,7 +55,7 @@ FCIT-Hub/
 1. Clone the repository in GitHub Desktop into `C:\xampp\htdocs\fcit-student-hub` (or copy your cloned repository there, keeping the `.git` directory if you want that copy to stay linked to GitHub). Ensure there is only **one** project folder level.
 2. Start **Apache** and **MySQL** in XAMPP.
 3. Open `http://localhost/phpmyadmin`, use **Import** and choose `database/00_core.sql`. This script creates the `fcit_student_hub` database and shared `users`, `roles`, `user_roles` tables. **Each team later adds its own tables.**
-4. In `config/`, copy `app.example.php` to `app.local.php` and edit it to match **your local** MariaDB connection. For a project at the XAMPP path above, use `'base_path' => '/fcit-student-hub/public'`. The template contains placeholder DB credentials; they are not working login details. Never push `app.local.php`.
+4. In `config/`, copy `app.example.php` to `app.local.php` and edit it to match **your local** MariaDB connection. For a project at the XAMPP path above, use `'base_path' => '/fcit-student-hub/public'`. The template contains placeholder DB credentials; they are not working login details. On an unmodified local XAMPP setup, the MariaDB user is often `root` with a blank password; use the actual credentials for your setup, and never use blank passwords for shared servers. Never push `app.local.php`.
 5. **Local demo accounts:** With instructor permission, run the supplied seeder from the project root in PowerShell:
 
    ```powershell
@@ -63,7 +63,7 @@ FCIT-Hub/
    ```
 
    This generates **five fictional test users in your own local database**, with temporary passwords printed **once**. Save them privately. The script will not display old passwords again if the users already exist. A different computer has a different database and therefore different local passwords. **Do not share or commit these passwords.**
-6. Visit `http://localhost/fcit-student-hub/` if the root `index.php` redirect is present, or use the direct address `http://localhost/fcit-student-hub/public/`. Login at `http://localhost/fcit-student-hub/public/auth/login.php`; change the temporary password when prompted.
+6. Visit `http://localhost/fcit-student-hub/` using the included root `index.php` redirect, or use the direct address `http://localhost/fcit-student-hub/public/`. Login at `http://localhost/fcit-student-hub/public/auth/login.php`; change the temporary password when prompted.
 
 **Shared class server instead of local XAMPP:** If the instructor later supplies a single shared server, use the **private credentials supplied for that server**. Your local seeder accounts will not work automatically on a different server. Do not run the local seeder against the shared production or class server unless explicitly instructed.
 
@@ -96,4 +96,4 @@ Each module needs responsive HTML/CSS; working JavaScript DOM behavior and valid
 
 The authoritative specifications are [General Project Specification](docs/PROJECT_SPECIFICATION.md) and your [Team Brief](docs/Team_Briefs/). If you encounter a difference, contact the instructor **before** changing the shared schema or permissions.
 
-**Security and privacy:** Use synthetic test data only. This starter is not cleared for official registration or real university SSO. GitHub Pages and static Vercel previews cannot run the PHP/MariaDB backend.
+**Security and privacy:** The Apache `.htaccess` rules restrict direct access to internal folders on a correctly configured XAMPP/Apache server. For actual hosting, configure Apache `DocumentRoot` to `public/`; never rely on a redirect alone. Use synthetic test data only. This starter is not cleared for official registration or real university SSO. GitHub Pages and static Vercel previews cannot run the PHP/MariaDB backend.

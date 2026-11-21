@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/common.css')) ?>"><link rel="stylesheet" href="<?= escape_html(app_url('assets/css/auth.css')) ?>"></head><body>
 <div class="demo-banner">ACADEMIC PROTOTYPE · DEMONSTRATION ACCOUNTS ONLY</div>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="<?= escape_html(app_url('index.html')) ?>"><span class="brand-mark">FCIT</span><span><strong>Student Hub</strong><small>Shared Auth · CPIT405</small></span></a></div></header>
-<main class="auth-shell"><section class="auth-box"><h1>Sign in</h1><p>Use your instructor-provided demo student number or demo email.</p>
+<main class="auth-shell"><section class="auth-box"><h1>Sign in</h1><p>Use your locally generated demo account, or private credentials provided for an instructor-hosted test server.</p>
 <?php if ($message): ?><div class="auth-error" role="alert"><?= escape_html($message) ?></div><?php endif; ?>
 <form method="post" action="<?= escape_html(app_url('auth/login.php')) ?>" autocomplete="on">
 <?= csrf_input() ?>
