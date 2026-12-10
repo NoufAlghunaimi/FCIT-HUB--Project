@@ -16,8 +16,8 @@ A searchable library of student guides and links. Students browse and search; Pu
 
 | Screen | File | Access |
 |---|---|---|
-| Library (search + category filter) | `index.html` | Public |
-| Resource details | `detail.html?id=N` | Public |
+| Library (search, category filter with counts, saved, most viewed) | `index.html` | Public |
+| Resource details (save, copy link) | `detail.html?id=N` | Public |
 | Editor (create / edit / archive) | `manage.php` | Publisher, Admin |
 
 ## Database
@@ -83,3 +83,4 @@ Uses shared `users.id` and the instructor auth. No dependency on other modules.
 - Search uses `LIKE` only.
 - New resources are published immediately (no approval step).
 - The FAQ section is static demo content.
+- Saved resources and "most viewed" are stored in the browser (localStorage), so they are per device and not shared between students.

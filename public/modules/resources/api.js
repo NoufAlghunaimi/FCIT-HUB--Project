@@ -55,6 +55,43 @@ function el(tag, attrs = {}, text) {
   return node;
 }
 
+// Favorites and view counts are stored per browser (localStorage), not in the database.
+function readStore(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+
+function getFavorites() { return readStore('a5-favorites', []); }
+
+function isFavorite(id) { return getFavorites().includes(Number(id)); }
+
+function toggleFavorite(id) {
+  id = Number(id);
+  const favorites = getFavorites();
+  const next = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
+  localStorage.setItem('a5-favorites', JSON.stringify(next));
+  return next.includes(id);
+}
+
+function getViews() { return readStore('a5-views', {}); }
+
+function recordView(id) {
+  const views = getViews();
+  views[id] = (views[id] || 0) + 1;
+  localStorage.setItem('a5-views', JSON.stringify(views));
+}
+
+function favoriteButton(id, onChange) {
+  const button = el('button', { type: 'button', class: 'res-fav' });
+  const paint = () => {
+    const saved = isFavorite(id);
+    button.textContent = saved ? '★ Saved' : '☆ Save';
+    button.setAttribute('aria-pressed', String(saved));
+  };
+  button.addEventListener('click', () => { toggleFavorite(id); paint(); onChange?.(); });
+  paint();
+  return button;
+}
+
 function formatDate(value) {
   const date = new Date(String(value).replace(' ', 'T'));
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

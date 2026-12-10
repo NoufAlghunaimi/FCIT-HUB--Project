@@ -27,7 +27,21 @@
       link.href = data.resource_url;
       document.getElementById('res-url').textContent = data.resource_url;
       document.getElementById('res-link-box').hidden = false;
+
+      const copyButton = document.getElementById('copy-link');
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(data.resource_url);
+          copyButton.textContent = 'Copied ✓';
+        } catch {
+          copyButton.textContent = 'Copy failed';
+        }
+        setTimeout(() => { copyButton.textContent = 'Copy link'; }, 2000);
+      });
     }
+
+    document.getElementById('fav-slot').append(favoriteButton(data.id));
+    recordView(data.id);
 
     if (data.content) {
       // textContent + CSS white-space keeps line breaks without rendering HTML.
