@@ -1,61 +1,86 @@
 # Team A5 — Resources & Guides
 
-**Section 1 | 3 students | Assigned folder:** `public/modules/resources/`
+**Section 1 | Branch:** `team-A5-resources`
 
-> **Starter status:** The existing `index.html` is an **HTML/CSS layout only**, not a working backend. Develop the module features, API and database operations below.
+A searchable library of student guides and links. Students browse and search; Publishers/Admins create, edit and archive.
 
-## Goal
+## Team
 
-Build a searchable library of student guides and helpful links.
+| Member | Role |
+|---|---|
+| Nouf Alghunaimi | Database + API |
+| Aljazi Banaemah | Library + detail pages |
+| Shahad Alshahrani | Editor page + documentation |
 
-## Required views
+## Screens
 
-1. Resource library and categories
-2. Resource/guide details
-3. Publisher resource management form
+| Screen | File | Access |
+|---|---|---|
+| Library (search, category filter with counts, saved, most viewed) | `index.html` | Public |
+| Resource details (save, copy link) | `detail.html?id=N` | Public |
+| Editor (create / edit / archive) | `manage.php` | Publisher, Admin |
 
-## Required functionality
+## Database
 
-1. Load resources from MariaDB and group/filter by category.
-2. Search titles and summaries.
-3. Allow authorized creation of a guide with text/content or a resource URL.
-4. Edit and archive resources; exclude archived records from the public list.
-5. Validate external URLs safely when provided.
+`database/A5_resources.sql`:
+`resources(id, title, summary, category, resource_url, content, status, created_by → users.id, updated_at)`
+Includes 6 fictional seed rows (one archived).
 
-## Team-owned database contract
+## API — `public/api/resources.php`
 
-- `resources(id, title, summary, category, resource_url, content, status, created_by, updated_at)`
+| Method | Action | Access |
+|---|---|---|
+| GET | `list` (`q`, `category`), `detail` (`id`), `categories` | Public |
+| GET | `manage_list` | `resources.manage` |
+| POST | `create` | `resources.create` |
+| POST | `update`, `archive`, `restore` | `resources.manage` |
 
-**Proposed PHP API:** `public/api/resources.php` — **the team creates this file**; it is not supplied in the starter. Store the module schema/seed SQL under `database/` with a clear team-specific filename. Coordinate any changes to shared table/column names **before** integration.
+Responses: `{ success, data, message }`. POST requests need a JSON body and the CSRF token. Input is validated on the server; links must be `http`/`https`. All SQL uses prepared statements.
 
-## Shared permissions and ownership
+## Run
 
-- Publisher/Admin writes: `resources.create` and `resources.manage`.
-- Student readers can view available resources.
+1. Import `database/00_core.sql`, create `config/app.local.php`, run `scripts/seed_demo_users.php`.
+2. Import `database/A5_resources.sql`.
+3. `php -S localhost:8000 -t public dev_router.php` → open `/modules/resources/index.html`.
 
-Every protected action must be checked **in PHP** using the instructor-provided session/permissions (not only by hiding buttons). Validate inputs on the server, use PDO prepared statements, protect modifying POST requests with CSRF and never trust user IDs sent by the browser.
+## Demo accounts
 
-## Integration with other teams
+`publisher@example.test` (Publisher), `student.a@example.test` (Student). Passwords come from the seeder and are not stored here.
 
-Uses shared `users.id` for `created_by`. No mandatory database dependency on A4 or another module.
+## Test cases
 
-## Acceptance test
+| # | Test | Expected |
+|---|---|---|
+| 1 | Search `python` | Only "Introduction to Python" shown |
+| 2 | Publisher creates "Getting Started with GitHub"; student searches `GitHub` and opens it | Guide appears and its link opens |
+| 3 | Edit a summary, refresh | New summary shown |
+| 4 | Archive a resource | Hidden from library; detail returns 404 |
+| 5 | Bad URL `javascript:alert(1)`; student tries to create; POST without CSRF | 422; 403; 403 |
 
-Publisher adds “Getting Started with GitHub”. A student searches GitHub, opens the guide and follows the resource link.
+## Integration
 
-## What to deliver
+Uses shared `users.id` and the instructor auth. No dependency on other modules.
 
-- Working responsive module page(s), JavaScript DOM interactions and at least one `fetch()`/JSON call to PHP.
-- Functional MariaDB reads/writes with meaningful CRUD/Archive and search or filter.
-- Your SQL schema and fictional seed/test records; a short list of **five test cases**.
-- Update **this README** with actual implemented files, run/test instructions, integration details, and any known limitations before submitting.
-- Code on your team branch/Pull Request and a short demonstration video. **One final submission; no intermediate milestones.**
+## Task split
 
-## Authoritative instructions
+| Member | Tasks |
+|---|---|
+| Nouf | Explain the API and database; run test 5; improve seed data |
+| Aljazi | Explain the library and detail pages; test on mobile; push branch and coordinate the merge |
+| Shahad | Explain the editor; run tests 2–4; record the demo video |
 
-- [Team A5 detailed assignment](../../../docs/Team_Briefs/Team_A5_Resources_Guides.md)
-- [General project specification](../../../docs/PROJECT_SPECIFICATION.md)
-- [Use the shared Authentication system](../../../docs/students/USING_SHARED_AUTH.md)
-- [Exact shared permissions](../../../docs/students/PERMISSIONS_MATRIX.md)
+## Contribution log
 
-**Do not** modify `app/`, `config/`, `public/auth/`, `database/00_core.sql`, or `public/admin/accounts.php`. The instructor owns login, user accounts and role management. Use fictional demo accounts, not real university information.
+| Date | Member | Task |
+|---|---|---|
+| 2026-12-10 | Nouf Alghunaimi | Database schema, seed data and `resources.php` API  |
+| 2026-12-10 | Aljazi Banaemah | Library and detail pages, styles and search/filter |
+| 2026-12-10 | Shahad Alshahrani | Editor page, README and test cases |
+| 2026-12-10 | All members | Ran the five test cases (all passed) |
+
+## Known limitations
+
+- Search uses `LIKE` only.
+- New resources are published immediately (no approval step).
+- The FAQ section is static demo content.
+- Saved resources and "most viewed" are stored in the browser (localStorage), so they are per device and not shared between students.
